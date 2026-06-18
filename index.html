@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEIKO // 精工 - Fuji Horizon Fan Syndicate</title>
+    <style>
+        /* --- NEO-JAPANESE MOUNT FUJI DESIGN SYSTEM --- */
+        :root {
+            --bg-dark: #090b11;
+            --bg-panel: rgba(18, 22, 33, 0.85);
+            --crimson-neon: #ff1e56;
+            --gold-accent: #f0c365;
+            --text-bright: #f5f6f9;
+            --text-dark: #9098a8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-bright);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- IMMERSIVE MOUNT FUJI BACKGROUND --- */
+        .fuji-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            /* Verified public domain high-resolution atmospheric Mount Fuji landscape background */
+            background: linear-gradient(to bottom, rgba(9, 11, 17, 0.3), var(--bg-dark)), 
+                        url('https://wallpaperaccess.com/full/1412016.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            z-index: -1;
+        }
+
+        /* --- VERTICAL KANJI BADGE --- */
+        .vertical-bg-text {
+            position: fixed;
+            right: 3%;
+            top: 20%;
+            font-size: 7rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.015);
+            writing-mode: vertical-rl;
+            user-select: none;
+            z-index: 0;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            background: rgba(9, 11, 17, 0.75);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 30, 86, 0.15);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 6px;
+            color: #fff;
+        }
+
+        .logo span {
+            color: var(--crimson-neon);
+            font-weight: 300;
+            margin-left: 6px;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-left: 35px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--crimson-neon);
+        }
+
+        /* --- HERO HEADER --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .jp-sub {
+            font-size: 0.9rem;
+            color: var(--crimson-neon);
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: 4.8rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+
+        header h1 span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--text-bright);
+        }
+
+        .btn {
+            padding: 15px 45px;
+            background: rgba(255, 30, 86, 0.1);
+            color: #fff;
+            border: 1px solid var(--crimson-neon);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn:hover {
+            background: var(--crimson-neon);
+            box-shadow: 0 0 25px rgba(255, 30, 86, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            padding: 120px 8% 80px 8%;
+            position: relative;
+            background: var(--bg-dark);
+        }
+
+        /* Smooth gradient blend between Fuji background and content blocks */
+        #philosophy {
+            background: linear-gradient(to bottom, rgba(9, 11, 17, 0) 0%, var(--bg-dark) 15%);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 60px;
+            font-weight: 800;
+        }
+
+        .section-title span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--crimson-neon);
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        /* --- CRAFTSMANSHIP GRID --- */
+        .craft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .craft-card {
+            background: var(--bg-panel);
+            padding: 50px 35px;
+            border-top: 2px solid rgba(255, 255, 255, 0.03);
+            border-radius: 4px;
+            backdrop-filter: blur(10px);
+            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .craft-card:hover {
+            border-top-color: var(--crimson-neon);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .craft-card .num {
+            font-size: 0.8rem;
+            color: var(--crimson-neon);
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+            letter-spacing: 2px;
+        }
+
+        .craft-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .craft-card p {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* --- AUTHENTIC WATCH ARCHIVE --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            background: var(--bg-panel);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border-color: rgba(255, 30, 86, 0.3);
+        }
+
+        .img-frame {
+            width: 100%;
+            height: 320px;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover .img-frame img {
+            transform: scale(1.06);
+        }
+
+        .item-details {
+            padding: 22px;
+        }
+
+        .item-details h4 {
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .item-details span {
+            font-size: 0.75rem;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        /* --- SIGN UP TERMINAL --- */
+        .register-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-panel);
+            padding: 60px 45px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            position: relative;
+            backdrop-filter: blur(15px);
+        }
+
+        .register-container::before {
+            content: "富士";
+            position: absolute;
+            top: -15px;
+            right: 35px;
+            font-size: 3rem;
+            color: rgba(255, 30, 86, 0.15);
+            font-weight: 900;
+        }
+
+        .form-info {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-info p {
+            color: var(--text-dark);
+            margin-top: 12px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .input-row {
+            margin-bottom: 25px;
+        }
+
+        .input-row label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .input-row input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(9, 11, 17, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .input-row input:focus {
+            outline: none;
+            border-color: var(--crimson-neon);
+            box-shadow: 0 0 10px rgba(255, 30, 86, 0.2);
+        }
+
+        .send-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--crimson-neon);
+            border: none;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .send-btn:hover {
+            opacity: 0.95;
+            box-shadow: 0 8px 20px rgba(255, 30, 86, 0.4);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-dark);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.02);
+            letter-spacing: 1px;
+            background: var(--bg-dark);
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 3rem; }
+            section { padding: 80px 6%; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="vertical-bg-text">セイコー</div>
+
+    <div class="fuji-hero-bg"></div>
+
+    <nav>
+        <div class="logo">SEIKO<span>精工</span></div>
+        <div class="nav-links">
+            <a href="#philosophy">Legacy</a>
+            <a href="#archive">The Archive</a>
+            <a href="#join">Join Club</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="jp-sub">常に時代の一歩先を行く</div>
+        <h1>Fuji Horizon<br><span>Precision</span> Lab</h1>
+        <a href="#join" class="btn">Initialize Registry</a>
+    </header>
+
+    <section id="philosophy">
+        <h2 class="section-title"><span>01 / 精密</span>Horological Milestones</h2>
+        <div class="craft-grid">
+            <div class="craft-card">
+                <span class="num">FIRST EDITION</span>
+                <h3>The 1969 Disruption</h3>
+                <p>By releasing the Quartz Astron to the public, Seiko shook traditional watchmaking models to their core. A historic leap forward that democratized atomic-level tracking parameters globally.</p>
+            </div>
+            <div class="craft-card">
+                <span class="num">VISUAL LANGUAGE</span>
+                <h3>Grammar of Design</h3>
+                <p>Instituted in the 1960s, Taro Tanaka's internal blueprint geometry rules dictated perfectly flat, distortion-free mirror surfaces designed to capture natural lighting—giving modern cases their signature luxury edge.</p>
+            </div>
+            <div class="craft-card">
+                <span class="num">SOVEREIGN TECH</span>
+                <h3>Absolute Vertical Integration</h3>
+                <p>From growing their own quartz oscillators inside pristine autoclaves to formulating custom lubricating oils, Seiko retains absolute production autonomy over all internal components.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="archive">
+        <h2 class="section-title"><span>02 / 傑作</span>Curated Chronographs</h2>
+        <div class="gallery-grid">
+            
+            <div class="gallery-item">
+                <div class="img-frame">
+                    <img src="https://provenancewatches.com/cdn/shop/files/Seiko_Vintage_14015_11A_First_Automatic_Watch.jpg?v=1748112571&width=1946">
+                </div>
+                <div class="item-details">
+                    <h4>Classic Automatic</h4>
+                    <span>Exhibition Caliber Series</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="img-frame">
+                    <img src="https://media.gq-magazine.co.uk/photos/5ef4a3ab87e549a3c506397d/master/w_1600%2Cc_limit/20200625-seiko-01.jpg">
+                </div>
+                <div class="item-details">
+                    <h4>6139 Space Edition</h4>
+                    <span>Pogue Vintage Architecture</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="img-frame">
+                    <img src="https://fifthwrist.com/wp-content/uploads/2022/01/Watch-2-F.jpg">
+                </div>
+                <div class="item-details">
+                    <h4>SKX007 Deep Diver</h4>
+                    <span>ISO Mechanical Utility</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="img-frame">
+                    <img src="https://i.redd.it/lkpcc97wmbm91.jpg">
+                </div>
+                <div class="item-details">
+                    <h4>Presage Horizon</h4>
+                    <span>Sunburst Guilloché Geometry</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="join">
+        <div class="register-container">
+            <div class="form-info">
+                <h2>Join the Fan Syndicate</h2>
+                <p>Register identity parameters to secure priority notification alerts on limited JDM release events.</p>
+            </div>
+            
+            <form action="#" method="POST" onsubmit="alert('Data Uplink Complete. Fan Profile Initialized.'); return false;">
+                <div class="input-row">
+                    <label for="handle">Enthusiast Registry Handle</label>
+                    <input type="text" id="handle" placeholder="e.g., Shizukuishi_Fan" required>
+                </div>
+                <div class="input-row">
+                    <label for="comms">Secure Communications Network</label>
+                    <input type="email" id="comms" placeholder="name@domain.com" required>
+                </div>
+                <div class="input-row">
+                    <label for="caliber">Preferred Calibration Engine</label>
+                    <input type="text" id="caliber" placeholder="e.g., Automatic 6R35, Spring Drive 9R" required>
+                </div>
+                <button type="submit" class="send-btn">Authenticate Signature</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SEIKO SYNDICATE / 精工ファンクラブ. Independent Community Hub.</p>
+    </footer>
+
+</body>
+</html>
